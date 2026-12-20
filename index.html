@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROYAL PLAY</title>
+<style>
+:root{--bg:#090d1c;--card:#151d35;--gold:#ffd166;--text:#f7f8ff;--muted:#b8c1dc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:radial-gradient(circle at top,#26345e 0,#10172d 42%,var(--bg) 100%);color:var(--text);min-height:100vh}
+header{padding:22px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px;color:var(--gold)}.tag{font-size:12px;color:var(--muted)}
+main{max-width:900px;margin:auto;padding:30px 18px 60px}.hero{text-align:center;padding:34px 12px 28px}
+.hero h1{font-size:clamp(34px,8vw,58px);margin:0 0 12px}.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);line-height:1.7;margin:0 auto 22px;max-width:560px}
+.pill{display:inline-block;border:1px solid #ffd16688;color:var(--gold);padding:8px 14px;border-radius:99px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px}
+.card{background:linear-gradient(145deg,#1b2747,#121a30);border:1px solid #ffffff18;border-radius:18px;padding:20px;box-shadow:0 12px 30px #0003}
+.emoji{font-size:32px}.card h2{font-size:19px;margin:10px 0 6px}.card p{color:var(--muted);font-size:14px;line-height:1.6;min-height:42px}
+button{background:var(--gold);color:#171b2b;border:0;border-radius:12px;padding:11px 16px;font-weight:800;font-size:14px;cursor:pointer}
+button:active{transform:scale(.98)}.result{color:var(--gold);font-weight:700;min-height:24px;margin-top:12px}
+footer{text-align:center;color:#8e9aba;font-size:12px;padding:24px;border-top:1px solid #ffffff18}
+</style>
+</head>
+<body>
+<header><div class="logo">👑 ROYAL PLAY</div><div class="tag">PLAY • HAVE FUN</div></header>
+<main>
+<section class="hero">
+<div class="pill">স্বাগতম ROYAL PLAY-এ</div>
+<h1>খেলো, মজা করো <span>!</span></h1>
+<p>এটি একটি ফ্রি বিনোদনমূলক গেমিং ডেমো। এখানে কোনো টাকা জমা, বাজি বা ক্যাশ পুরস্কার নেই—শুধু মজা।</p>
+</section>
+<section class="grid">
+<div class="card"><div class="emoji">🎯</div><h2>নাম্বার চ্যালেঞ্জ</h2><p>১ থেকে ৫-এর মধ্যে একটি সংখ্যা বেছে নাও।</p><button onclick="numberGame()">খেলা শুরু</button><div class="result" id="numberResult"></div></div>
+<div class="card"><div class="emoji">🪙</div><h2>কয়েন টস</h2><p>মাথা নাকি লেজ—দেখি কী আসে!</p><button onclick="coinGame()">কয়েন ছুড়ো</button><div class="result" id="coinResult"></div></div>
+<div class="card"><div class="emoji">✨</div><h2>দৈনিক মজার বার্তা</h2><p>একটি ছোট্ট ইতিবাচক বার্তা পাও।</p><button onclick="messageGame()">বার্তা দেখো</button><div class="result" id="messageResult"></div></div>
+</section>
+</main>
+<footer>© 2026 ROYAL PLAY · ফ্রি বিনোদনের জন্য তৈরি</footer>
+<script>
+function numberGame(){let n=Math.floor(Math.random()*5)+1;document.getElementById('numberResult').textContent='আজকের সংখ্যা: '+n+' 🎉'}
+function coinGame(){document.getElementById('coinResult').textContent=Math.random()<.5?'মাথা! 🪙':'লেজ! 🪙'}
+function messageGame(){let a=['আজ নতুন কিছু শেখার দিন!','চেষ্টা চালিয়ে যাও—তুমি পারবে!','একটু বিরতি নাও, তারপর আবার শুরু!'];document.getElementById('messageResult').textContent=a[Math.floor(Math.random()*a.length)]}
+</script>
+</body>
+</html>
